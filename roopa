@@ -1,0 +1,41 @@
+Day-2
+Task: Learn AWS core concepts and Terraform. Launch an AWS EC2 instance manually and also provision an EC2 instance using Terraform. 
+Document the entire process in a .md file and submit it by sharing the GitHub repository link in the submission group.
+
+Launch an AWS EC2 instance manually:
+Steps followed:
+1. Log in to the AWS management console
+2. Go to EC2 Instance and launched new instance called pearlthought-internship
+   While creating Ec2 Instance configuration, given below
+      Region: N. Virginia (us-east-1)
+      Name: pearlthought-internship
+      AMI(Amazon machine image) chosen: Amazon Linux
+      Instance type: t2.micro
+      Keypair: I already created before called newroopakeypair.pem(pem keypair)
+      Network settings:
+          VPC created: internship-task2-vpc
+                       Created Public and Private subnets in 2 Availability zones
+                       Internet gateway attached to VPC: Allow inbound and outbound traffic
+                       Route tables: Both private and public subnets are associated.
+                                     For public subnet: Internet gateway(0.0.0.0/0 is the destination)is attached to the routes and 10.0.0.0/16 as the destination for internal communication.
+                                     For private subnet:  10.0.0.0/16 as the destination for internal communication. No internet gateway attached because the private subnet has no inbound and outbound traffic.
+                                                          [If we want outbound traffic for a private subnet, we have to create a NAT gateway and attach it to the route table of the private subnet]
+
+          Subnet: Attached Public subnet
+          Auto-assign Public IP: Enabled(Because we are creating an EC2 instance in a public subnet, and I want to ssh through it so that's why I enabled)
+                              (If we disable the Public IP means we have to createa  Bastion host, and we can connect to Instance).
+          Security groups: Added security groups that allow ssh traffic. (This is the instance-level security). (ssh port number 22)
+                           For subnet-level security created NACL was created, which has also inbound and outbound traffic rules.
+          Configure storage: Kept free storage 8GB as it is.(Not added any EBS volumes).
+To connect EC2 Instance:
+  We can connect EC2 Instance connect
+  In CMD:
+         Open CMD and type: ssh -i downloads/newroopakeypair.pem ec2-user@18.234.43.28
+                           We can connect securely.
+
+Loom link: https://www.loom.com/share/390c06fd2868431d9e30de913be2368b
+
+Using Terraform:
+ Loom link: https://www.loom.com/share/1a5f12812ba44d8499b9106389e0aff7
+
+                 
